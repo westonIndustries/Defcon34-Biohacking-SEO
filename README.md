@@ -18,18 +18,28 @@ The SAO V1.69bis uses a standard 2x3 female socket header on the peripheral side
 Looking directly at the front of the male pin header (or the top view of the socket), the pin layout is standardized as follows:
 
 ```mermaid
-matrix
-    [3.3V (VCC)] [SDA (I2C)] [GPIO 1]
-    [GND (VSS)]  [SCL (I2C)] [GPIO 2]
+flowchart TD
+    subgraph SAO V1.69bis Pinout Layout
+        direction LR
+        p1[Pin 1: 3.3V VCC] --- p3[Pin 3: SDA I2C] --- p5[Pin 5: GPIO 1]
+        p2[Pin 2: GND VSS]  --- p4[Pin 4: SCL I2C] --- p6[Pin 6: GPIO 2]
+    end
+
+    style p1 fill:#ff9999,stroke:#333
+    style p2 fill:#cccccc,stroke:#333
+    style p3 fill:#99ccff,stroke:#333
+    style p4 fill:#99ccff,stroke:#333
+    style p5 fill:#e6ccff,stroke:#333
+    style p6 fill:#e6ccff,stroke:#333
 ```
 
 #### 2. Physical Intercept Schematic
 Your ESP32 board skips the physical label `D3` (as that layout traces straight to the hardware serial RX0 pin). Use standard jumper wires to bridge your dev board to the SAO hardware header using this schematic mapping:
 
 ```mermaid
-graph LR
-    subgraph ESP32 DevKitC
-        3V3[Pin 3V3 / 3.3V]
+flowchart LR
+    subgraph ESP32[ESP32 DevKitC]
+        p3V3[Pin 3V3 / 3.3V]
         GND_E[Pin GND]
         D21[Pin D21 / SDA]
         D22[Pin D22 / SCL]
@@ -37,7 +47,7 @@ graph LR
         D4[Pin D4 / GPIO 4]
     end
 
-    subgraph SAO V1.69bis Connector
+    subgraph SAO[SAO V1.69bis Connector]
         VCC[Pin 1: VCC 3.3V]
         GND_S[Pin 2: GND]
         SDA[Pin 3: SDA]
@@ -46,14 +56,14 @@ graph LR
         GP2[Pin 6: GPIO 2]
     end
 
-    3V3 -->|Power| VCC
+    p3V3 -->|Power| VCC
     GND_E -->|Ground| GND_S
     D21 -->|I2C Data| SDA
     D22 -->|I2C Clock| SCL
     D2 -.->|Optional Enable 1| GP1
     D4 -.->|Optional Enable 2| GP2
 
-    style 3V3 fill:#ff9999,stroke:#333,stroke-width:2px
+    style p3V3 fill:#ff9999,stroke:#333,stroke-width:2px
     style VCC fill:#ff9999,stroke:#333,stroke-width:2px
     style GND_E fill:#cccccc,stroke:#333,stroke-width:2px
     style GND_S fill:#cccccc,stroke:#333,stroke-width:2px
